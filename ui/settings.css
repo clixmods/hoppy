@@ -27,8 +27,6 @@ body { overflow: hidden; background: var(--chrome); background-color: var(--chro
   letter-spacing: -0.015em;
 }
 .brand .logo { width: 26px; height: 26px; flex: none; filter: drop-shadow(0 1px 1.5px rgba(30, 18, 44, 0.18)); }
-/* Keeps the dark tile's edge visible on the dark frame. */
-.brand .logo > rect:first-child { stroke: var(--line-strong); stroke-width: 4; }
 
 .side-head {
   display: flex; align-items: center; justify-content: space-between;
@@ -319,6 +317,23 @@ button.primary:disabled { background: var(--bg-hover); color: var(--text-faint);
   font-weight: 600;
   box-shadow: 0 1px 3px rgba(20, 10, 30, 0.12), 0 0 0 1px var(--line);
 }
+
+.logo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.logo-grid button {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 10px 6px 8px;
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  font-size: 12px; color: var(--text-soft);
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+}
+.logo-grid button:hover { border-color: var(--line-strong); color: var(--text); }
+.logo-grid button.on {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-elev));
+  color: var(--text); font-weight: 600;
+}
+.logo-grid img { width: 44px; height: 44px; }
 
 .files { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .files:empty { display: none; }

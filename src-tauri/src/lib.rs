@@ -4,6 +4,7 @@
 mod claude;
 mod focus;
 mod inject;
+mod logos;
 mod mouse;
 mod screenshot;
 mod settings;
@@ -933,6 +934,7 @@ async fn save_settings(app: AppHandle, new_settings: AppSettings) -> Result<Vec<
     let errors = register_shortcuts(&app);
     rebuild_tray_menu(&app);
     apply_popup_look(&app);
+    logos::apply(&app);
     Ok(errors)
 }
 
@@ -1023,6 +1025,7 @@ fn open_settings_window(app: &AppHandle) {
         .build()
     {
         Ok(w) => {
+            logos::apply(app);
             let _ = w.set_focus();
             let w2 = w.clone();
             w.on_window_event(move |e| {
@@ -1186,6 +1189,7 @@ pub fn run() {
                 tray = tray.icon(icon.clone());
             }
             tray.build(app)?;
+            logos::apply(&handle);
 
             // Clicking elsewhere closes the popup, unless the user wants it to float until Esc.
             // With an answer on its way it only hides, and comes back with it (`park_popup`).

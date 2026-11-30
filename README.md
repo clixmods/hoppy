@@ -39,7 +39,7 @@ Example: a "Translate → EN" profile on your side mouse button. Write your mess
 - **Screenshot context** (per profile, off by default): your screen is captured when the shortcut fires and sent along, so you can ask "what does this error mean?" (Windows, macOS).
 - **Dictation**: the mic button (`Ctrl+M`) listens and types what you say, right in the popup, with no system panel (Windows speech recognition).
 - **Recall what you typed**: `↑` / `↓` bring back your previous messages, like a terminal.
-- **Your look**: hide the keyboard hints or the model name, make the popup translucent with your system's blur, choose whether clicking elsewhere closes it.
+- **Your look**: hide the keyboard hints or the model name, make the popup translucent with your system's blur, choose whether clicking elsewhere closes it, and pick the paw logo's color (12 colors) for the tray and windows.
 - **Profiles = projects**: a system prompt, knowledge files, model and thinking effort.
 - **Two engines**: [Claude Code](https://claude.com/claude-code) (your Claude subscription, no API key) or the Anthropic API (faster, needs a key, stored in the OS keychain).
 - **Chat mode** with per-profile history, and read-only access to a code repository (Claude Code engine).
@@ -135,6 +135,7 @@ src-tauri/src/
   inject.rs            reading the selection, inserting text
   focus.rs             remembering/restoring the app you were in, reading the text caret
   mouse.rs             mouse-button shortcuts (Windows low-level hook)
+  logos.rs             the paw logo's colors (tray and window icons; SVGs in ui/logos/)
 ```
 
 ## Contributing

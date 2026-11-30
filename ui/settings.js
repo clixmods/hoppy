@@ -10,6 +10,14 @@ let mac = false;
 
 // ---------------------------------------------------------------- helpers
 
+// Paw logo colors: ids match `src-tauri/src/logos.rs` and `ui/logos/<id>.svg`.
+const LOGOS = [
+  ["sky", "Sky"], ["aurora", "Aurora"], ["tangerine", "Tangerine"], ["lilac", "Lilac"],
+  ["lagoon", "Lagoon"], ["berry", "Berry"], ["slate", "Slate"], ["moonlight", "Moonlight"],
+  ["cinnamon", "Cinnamon"], ["rainbow", "Rainbow"], ["pebble", "Pebble"], ["gold", "Gold"],
+];
+const logoId = (id) => (LOGOS.some(([i]) => i === id) ? id : "sky");
+
 const MOUSE_LABELS = { mouse4: "Mouse 4 (back)", mouse5: "Mouse 5 (forward)", mousemiddle: "Middle click" };
 
 function prettyHotkey(hk) {
@@ -161,9 +169,41 @@ function renderGeneral() {
   $("gShowModel").checked = draft.popup.showModel;
   $("gTranslucent").checked = draft.popup.translucent;
   $("gCloseOutside").checked = draft.popup.closeOnClickOutside;
+  renderLogos();
   $("gConfigPath").textContent = "Settings file: " + data.configPath;
   renderKeyStatus(data.apiKeySource);
 }
+
+function renderLogos() {
+  const current = logoId(draft.appIcon);
+  const grid = $("gLogo");
+  grid.replaceChildren(
+    ...LOGOS.map(([id, name]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.dataset.v = id;
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", String(id === current));
+      b.classList.toggle("on", id === current);
+      const img = document.createElement("img");
+      img.src = `logos/${id}.svg`;
+      img.alt = "";
+      const label = document.createElement("span");
+      label.textContent = name;
+      b.append(img, label);
+      return b;
+    })
+  );
+  $("brandLogo").src = `logos/${current}.svg`;
+}
+
+$("gLogo").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  draft.appIcon = b.dataset.v;
+  renderLogos();
+  updateSaveBar();
+});
 
 function renderKeyStatus(source) {
   const el = $("gKeyStatus");
@@ -493,6 +533,7 @@ async function load() {
   mac = data.mac;
   draft = structuredClone(data.settings);
   savedJson = JSON.stringify(draft);
+  $("brandLogo").src = `logos/${logoId(draft.appIcon)}.svg`;
   const keep = selected === "general" || draft.profiles.some((p) => p.id === selected);
   select(keep ? selected : draft.profiles[0]?.id ?? "general");
   updateSaveBar();
