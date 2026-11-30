@@ -101,6 +101,8 @@ pub struct AppSettings {
     pub insert_method: String,
     /// Check GitHub releases in the background and tell the user when a new version is out.
     pub check_updates: bool,
+    /// The paw logo's color, used for the tray and window icons (an id from `logos.rs`).
+    pub app_icon: String,
     pub popup: PopupLook,
     pub last_profile_id: String,
     pub profiles: Vec<Profile>,
@@ -114,6 +116,7 @@ impl Default for AppSettings {
             claude_path: "claude".into(),
             insert_method: "paste".into(),
             check_updates: true,
+            app_icon: crate::logos::DEFAULT.into(),
             popup: PopupLook::default(),
             last_profile_id: "translate".into(),
             profiles: vec![
