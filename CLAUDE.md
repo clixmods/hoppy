@@ -34,6 +34,7 @@ There are no automated tests yet; verify by running the app.
 | `src-tauri/src/speech.rs` | mic button: WinRT continuous dictation, emits `dictation-partial` / `dictation-text` / `dictation-stopped` to the popup |
 | `src-tauri/src/screenshot.rs` | "Attach a screenshot" profiles: monitor capture (`xcap`, Windows/macOS) → JPEG, longest side 1568 px |
 | `src-tauri/src/mouse.rs` | mouse-button shortcuts via a Windows `WH_MOUSE_LL` hook (swallows the bound click) |
+| `src-tauri/src/logos.rs` | the paw logo in 12 colors (`icons/logos/*.png`, embedded): `apply` sets the tray and window icons from `AppSettings.app_icon`; SVG twins in `ui/logos/` for the settings picker. The installer/exe icon (`icons/`) is the default `sky` |
 | `ui/index.html`, `popup.js`, `popup.css` | popup window |
 | `ui/settings.html`, `settings.js`, `settings.css` | settings window (profiles editor, shortcut recorder) |
 | `ui/base.css` | shared design tokens, light and dark via `prefers-color-scheme` |
