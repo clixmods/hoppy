@@ -31,7 +31,9 @@ jobs:
         run: |
           VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
           TAG="v$VERSION"
-          if ! gh release view "$TAG" > /dev/null 2>&1; then
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "::warning title=No new release::$TAG already exists, so its files are replaced. To publish a new release, bump the version in src-tauri/tauri.conf.json, src-tauri/Cargo.toml and package.json."
+          else
             gh release create "$TAG" --target "$GITHUB_SHA" --title "Hoppy $TAG" --notes-file .github/release-notes.md
           fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
