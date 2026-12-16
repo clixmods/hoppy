@@ -38,7 +38,7 @@ Example: a "Translate → EN" profile on your side mouse button. Write your mess
 - **Uses your selection**: highlighted text is sent and replaced.
 - **Screenshot context** (per profile, off by default): your screen is captured when the shortcut fires and sent along, so you can ask "what does this error mean?" (Windows, macOS).
 - **Dictation**: the mic button (`Ctrl+M`) listens and types what you say, right in the popup, with no system panel (Windows speech recognition).
-- **Recall what you typed**: `↑` / `↓` bring back your previous messages, like a terminal.
+- **Recall what you typed**: `↑` / `↓` bring back your previous messages, like a terminal. Text you typed but didn't send is kept when the popup closes and offered again next time.
 - **Your look**: hide the keyboard hints or the model name, make the popup translucent with your system's blur, choose whether clicking elsewhere closes it, and pick the paw logo's color (12 colors) for the tray and windows.
 - **Profiles = projects**: a system prompt, knowledge files, model and thinking effort.
 - **Two engines**: [Claude Code](https://claude.com/claude-code) (your Claude subscription, no API key) or the Anthropic API (faster, needs a key, stored in the OS keychain).
@@ -109,7 +109,7 @@ For the **API** engine, paste your key in Settings → General (stored in the OS
 - Settings: `settings.json` in the config folder (`%APPDATA%\Hoppy`, `~/Library/Application Support/Hoppy`, `~/.config/Hoppy`).
 - Conversations of profiles that keep history: `conversations/<profile>.json` in the same folder.
 - Log: `hoppy.log` in the same folder (timings and errors only, never your text).
-- Your last 100 messages, for `↑` / `↓`, are kept in Hoppy's local web storage on this computer.
+- Your last 100 messages, for `↑` / `↓`, and the text you were typing when the popup closed are kept in Hoppy's local web storage on this computer.
 - Screenshots are never saved: they go to the engine with your message (for Claude Code, through a temporary file deleted right after).
 - Dictation uses Windows speech recognition, which needs **Online speech recognition** on (Settings → Privacy & security → Speech); Microsoft processes the audio.
 - The API key is stored in the OS keychain, never in a file.
