@@ -220,7 +220,9 @@ function rememberInput(text) {
 }
 
 function recall(step) {
-  const next = pastIndex + step;
+  let next = pastIndex + step;
+  // Skip an entry identical to what is on screen (the restored draft is also the newest one).
+  if (pastIndex === -1 && next === 0 && past[0] === els.input.value.trim()) next += step;
   if (next < -1 || next >= past.length) return false;
   if (pastIndex === -1) draftText = els.input.value;
   pastIndex = next;
@@ -229,6 +231,36 @@ function recall(step) {
   els.input.setSelectionRange(end, end);
   fit();
   return true;
+}
+
+// Text typed but not sent survives the popup closing (Esc, click away, shortcut again,
+// by mistake): saved as you type, offered again at the next open and kept for ↑.
+const DRAFT_KEY = "hoppy.draft";
+
+function saveDraft() {
+  try {
+    const text = els.input.value;
+    if (text.trim()) localStorage.setItem(DRAFT_KEY, text);
+    else localStorage.removeItem(DRAFT_KEY);
+  } catch { /* storage unavailable */ }
+}
+
+function clearDraft() {
+  try { localStorage.removeItem(DRAFT_KEY); } catch { /* storage unavailable */ }
+}
+
+// At open: the unsent text goes into ↑ history and back into the field, selected so typing
+// replaces it. Not when there is a selection or a screenshot: Enter would send the old text
+// as instructions for it, so it is only one ↑ away then.
+function restoreDraft() {
+  let text = "";
+  try { text = localStorage.getItem(DRAFT_KEY) || ""; } catch { /* storage unavailable */ }
+  if (!text.trim()) return;
+  rememberInput(text);
+  if ((state?.selection || "").trim() || state?.screenshot) return;
+  els.input.value = text;
+  els.input.select();
+  fit();
 }
 
 // Only when the caret is on the first line (↑) or the last line (↓), so multi-line editing still works.
@@ -281,6 +313,7 @@ function insertAtCaret(text) {
   el.value = before + sep + text + after;
   const pos = (before + sep + text).length;
   el.setSelectionRange(pos, pos);
+  saveDraft();
   fit();
 }
 
@@ -336,6 +369,7 @@ async function send() {
   try {
     const reply = await invoke("ask", { text, useSelection: hasSel });
     setBusy(false);
+    clearDraft();
     state.selection = "";
     state.screenshot = false;
     if (!isChat()) {
@@ -390,7 +424,7 @@ function close() {
 
 // ---------------------------------------------------------------- events
 
-els.input.addEventListener("input", () => { pastIndex = -1; fit(); });
+els.input.addEventListener("input", () => { pastIndex = -1; saveDraft(); fit(); });
 
 document.addEventListener("keydown", (e) => {
   const cmd = state?.mac ? e.metaKey : e.ctrlKey;
@@ -501,6 +535,7 @@ listen("popup-open", (event) => {
   state = event.payload;
   reset();
   render();
+  restoreDraft();
   setTimeout(() => els.input.focus(), 30);
 });
 
